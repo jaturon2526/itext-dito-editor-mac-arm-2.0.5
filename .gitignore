@@ -1,0 +1,13 @@
+# Runtime & generated data
+log/
+work/
+
+# Commercial binary artifacts (do not commit proprietary JARs to Git)
+*.jar
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

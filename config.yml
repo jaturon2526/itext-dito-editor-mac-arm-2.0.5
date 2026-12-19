@@ -1,0 +1,19 @@
+server:
+  applicationConnectors:
+    - type: http
+      port: 8080
+  adminConnectors:
+    - type: http
+      port: 8081
+
+logging:
+  level: INFO
+  appenders:
+    - type: console
+    - type: file
+      currentLogFilename: /opt/app/log/editor-server.log
+      archivedLogFilenamePattern: /opt/app/log/editor-server-%d.log.gz
+      archivedFileCount: 5
+
+workDirectory:
+  path: /opt/app/work

@@ -1,0 +1,34 @@
+services:
+  dito-editor:
+    image: docker.io/jaturon2526/itext-dito-editor-mac-arm64:2.0.5
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dito-editor
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    ports:
+      # ผูกเฉพาะ 127.0.0.1 เพื่อความปลอดภัยสำหรับ Local Lab (ป้องกันการเข้าถึงจากวง LAN)
+      - "127.0.0.1:9080:8080" # Application Port
+      - "127.0.0.1:9081:8081" # Admin Port (/healthcheck, /metrics)
+    restart: unless-stopped
+    volumes:
+      - ./work:/opt/app/work:rw
+      - ./log:/opt/app/log:rw
+    networks:
+      - itextnet
+    environment:
+      - TZ=Asia/Bangkok
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:8081/healthcheck || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+networks:
+  itextnet:
+    name: itextnet
+    driver: bridge
