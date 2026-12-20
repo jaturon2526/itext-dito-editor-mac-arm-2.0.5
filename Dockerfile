@@ -11,22 +11,22 @@ ENV DITO_HOME=/opt/app \
 
 # hadolint ignore=DL3018
 RUN apk add --no-cache tzdata \
-    && addgroup -S dito \
-    && adduser -S dito -G dito \
+    && addgroup -g 10001 -S dito \
+    && adduser -u 10001 -S dito -G dito \
     && mkdir -p "${DITO_HOME}/config" "${DITO_HOME}/work" "${DITO_HOME}/log" \
-    && chown -R dito:dito "${DITO_HOME}"
+    && chown -R 10001:10001 "${DITO_HOME}"
 
 WORKDIR ${DITO_HOME}
 
-COPY --chown=dito:dito ./config.yml "${DITO_HOME}/config/config.yml"
-COPY --chown=dito:dito ./editor-server-2.0.5.jar "${DITO_HOME}/editor-server.jar"
-COPY --chown=dito:dito --chmod=0755 ./startup.sh "${DITO_HOME}/startup.sh"
+COPY --chown=10001:10001 ./config.yml "${DITO_HOME}/config/config.yml"
+COPY --chown=10001:10001 ./editor-server-2.0.5.jar "${DITO_HOME}/editor-server.jar"
+COPY --chown=10001:10001 --chmod=0755 ./startup.sh "${DITO_HOME}/startup.sh"
 
-USER dito
+USER 10001:10001
 
 EXPOSE 8080 8081
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-    CMD wget -qO /dev/null http://127.0.0.1:8081/healthcheck || exit 1
+    CMD ["wget", "-qO", "/dev/null", "http://127.0.0.1:8081/healthcheck"]
 
 CMD ["./startup.sh"]
