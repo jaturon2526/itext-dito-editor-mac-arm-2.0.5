@@ -1,5 +1,5 @@
 # Multi-arch (ARM64 + AMD64) lightweight JRE image on Alpine Linux
-FROM bellsoft/liberica-openjre-alpine:17.0.19 AS base
+FROM bellsoft/liberica-openjre-alpine:27-36 AS base
 
 LABEL org.opencontainers.image.title="iText DITO Editor Server" \
       org.opencontainers.image.version="2.0.5" \
